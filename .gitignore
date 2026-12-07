@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+blend/
+cache/
+renders/
+*.blend1
+# the skin sculpt and its fit cache are not part of this repo
+*.obj
+scripts/foot_fracture/pushout.npz

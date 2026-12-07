@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left foot fracture viewer</title>
+<script>
+  // apply the saved theme (or the system's) before first paint
+  document.documentElement.dataset.theme = localStorage.getItem('foot-viewer-theme')
+    || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  // restore collapsed side panels
+  try { const c = JSON.parse(localStorage.getItem('foot-viewer-collapsed') || '{}');
+    for (const k of ['controls', 'info']) if (c[k]) document.documentElement.classList.add(k + '-collapsed'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- three.js is loaded from a CDN (needs an internet connection the first time). -->
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of the left foot"></canvas>
+
+<!-- viewport frame: corner brackets, orientation letters, readouts, scale bar -->
+<div id="frame" aria-hidden="true">
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <span class="orient top" id="or-top">S</span>
+  <span class="orient bottom" id="or-bottom">I</span>
+  <span class="orient left" id="or-left">R</span>
+  <span class="orient right" id="or-right">L</span>
+  <div class="ro tl" id="ro-tl"></div>
+  <div class="ro tr" id="ro-tr"></div>
+  <div class="ro bl" id="ro-bl"></div>
+  <div class="ro br"><div id="ro-br"></div><div class="scale"><i id="scale-bar"></i><span id="scale-label">50 mm</span></div></div>
+  <div id="hint">DRAG ROTATE &middot; SCROLL ZOOM &middot; CLICK IDENTIFY</div>
+</div>
+<div id="pins"></div>
+
+<header id="topbar">
+  <button id="menu-btn" class="icon-btn" aria-label="Show or hide controls">&#9776;</button>
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+    <div class="title">
+      <h1>FOOT 3D VIEWER <span class="sub">L FOOT &middot; MT 1&ndash;3 FX</span></h1>
+      <p id="stage-caption">Loading model&hellip;</p>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip live"><i class="led"></i>RENDER</span>
+    <span class="chip" id="chip-mode">SURFACE</span>
+    <span class="chip" id="chip-stage">POST-OP</span>
+  </div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div id="theme-toggle" role="radiogroup" aria-label="Colour mode">
+    <button type="button" role="radio" data-theme="light" aria-label="Light mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span>LIGHT</span>
+    </button>
+    <button type="button" role="radio" data-theme="dark" aria-label="Dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span>DARK</span>
+    </button>
+  </div>
+  <button id="info-btn" class="icon-btn" aria-label="Show or hide findings">i</button>
+</header>
+
+<aside id="controls" class="panel">
+  <div class="panel-head"><span class="ph-title">CONTROL</span><span class="dim">CH-A</span><button type="button" class="collapse" data-panel="controls" aria-label="Collapse controls" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="panel-body">
+    <section>
+      <h2><b>01</b>View</h2>
+      <div class="grid3" id="views">
+        <button data-view="hero">3/4</button>
+        <button data-view="top">Top</button>
+        <button data-view="inner">Medial</button>
+        <button data-view="outer">Lateral</button>
+        <button data-view="front">Front</button>
+        <button data-view="sole">Sole</button>
+      </div>
+      <label class="row check"><input type="checkbox" id="spin"><span>360&deg; auto-rotate</span></label>
+    </section>
+
+    <section>
+      <h2><b>02</b>Layers</h2>
+      <div id="layers"></div>
+    </section>
+
+    <section>
+      <h2><b>03</b>Tools</h2>
+      <div class="tool-grid">
+        <label class="tool" title="X-ray look: see the bones and metal through the foot">
+          <input type="checkbox" id="xray" aria-label="X-ray look">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9.2 7.2a1.6 1.6 0 1 1 2.3 2.1l3.2 3.2a1.6 1.6 0 1 1 2.1 2.3 1.6 1.6 0 1 1-2.3 2.1l-3.2-3.2a1.6 1.6 0 1 1-2.1-2.3 1.6 1.6 0 1 1 0-4.2z" transform="translate(-1.2 -1.2)"/></svg>
+          <span class="t-name">X-ray</span><span class="t-state"></span>
+        </label>
+        <label class="tool" title="Numbered markers on the findings">
+          <input type="checkbox" id="labels" checked aria-label="Numbered markers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><path d="M11 8l1.5-1v5.5"/></svg>
+          <span class="t-name">Markers</span><span class="t-state"></span>
+        </label>
+        <label class="tool" title="Dot background behind the foot">
+          <input type="checkbox" id="dots-on" checked aria-label="Dot background">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></g></svg>
+          <span class="t-name">Dot grid</span><span class="t-state"></span>
+        </label>
+        <label class="tool" title="Slice through the foot to see inside">
+          <input type="checkbox" id="slice-on" aria-label="Slice through the foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M2.5 12.5h19" stroke-dasharray="2.2 1.8"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" opacity=".55"/></svg>
+          <span class="t-name">Slice</span><span class="t-state"></span>
+        </label>
+      </div>
+      <div id="slice-box" hidden>
+        <div class="seg" id="slice-axis">
+          <button data-axis="x" class="on">Sagittal</button>
+          <button data-axis="z">Coronal</button>
+          <button data-axis="y">Axial</button>
+        </div>
+        <input type="range" id="slice-pos" min="0" max="1000" value="500" aria-label="Slice position">
+        <label class="row check"><input type="checkbox" id="slice-flip"><span>Flip side</span></label>
+        <label class="row check"><input type="checkbox" id="slice-bones"><span>Cut bones and metal too</span></label>
+      </div>
+      <div class="grid2">
+        <button id="shot">Capture</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<aside id="info" class="panel">
+  <div class="panel-head"><span class="ph-title">FINDINGS</span><span class="dim" id="find-count">3 FX &middot; 3 OP</span><button type="button" class="collapse" data-panel="info" aria-label="Collapse findings" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="panel-body">
+    <section id="card">
+      <h2 id="card-kicker">Summary</h2>
+      <h3 id="card-title">Three metatarsal fractures</h3>
+      <p id="card-text">Loading&hellip;</p>
+    </section>
+    <section>
+      <h2>Index</h2>
+      <ol id="findings"></ol>
+    </section>
+  </div>
+</aside>
+
+<footer id="stagebar">
+  <button id="play" aria-label="Play the repair"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="stage-btn" id="btn-pre">Pre-op</button>
+  <div class="timeline">
+    <input type="range" id="stage" min="0" max="1000" value="1000" aria-label="Before surgery to after surgery">
+    <div class="ticks"><span>PRE-OP</span><span>REDUCTION</span><span>POST-OP</span></div>
+  </div>
+  <button class="stage-btn on" id="btn-post">Post-op</button>
+  <span class="stage-val" id="stage-val">T 100%</span>
+</footer>
+
+<div id="loader"><div class="box">
+  <p class="boot">FOOT 3D VIEWER</p>
+  <p id="load-text">INITIALISING 3D RECONSTRUCTION&hellip;</p>
+  <div class="bar"><i id="load-bar"></i></div>
+</div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

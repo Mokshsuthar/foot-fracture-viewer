@@ -1,0 +1,712 @@
+{
+ "name": "foot_fracture",
+ "units": "metres, glTF axes (+Y up, toes toward +Z, +X = outer side of the left foot)",
+ "disclaimer": "Illustrative teaching model of a typical case. Not a real patient and not for diagnosis.",
+ "attribution": "Bones, muscles and tendons: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Skin: a foot sculpt, mirrored and refitted.",
+ "parts": [
+  {
+   "node": "mt1_base",
+   "group": "bone",
+   "label": "1st metatarsal - base fragment",
+   "desc": "Proximal piece, still attached to the medial cuneiform at the tarsometatarsal joint.",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "mt1_head_shaft",
+   "group": "bone",
+   "label": "1st metatarsal - head and shaft fragment",
+   "desc": "Main fragment. Before surgery its broken end had shifted about 9-10 mm toward the inside of the foot with slight shortening; the plate holds it back in line.",
+   "postop_only": false,
+   "preop_matrix": [
+    0.9593187,
+    -0.1376552,
+    0.2464928,
+    -0.0375333,
+    0.1376552,
+    0.9903288,
+    0.0173178,
+    0.0034823,
+    -0.2464928,
+    0.0173178,
+    0.9689899,
+    -0.0045949,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "mt1_spike",
+   "group": "bone",
+   "label": "1st metatarsal - lateral spike fragment",
+   "desc": "Wedge (butterfly) fragment from the outer side of the base.",
+   "postop_only": false,
+   "preop_matrix": [
+    0.9721687,
+    -0.2009296,
+    -0.1204796,
+    0.0260925,
+    0.2079701,
+    0.9769121,
+    0.0489003,
+    -0.0002324,
+    0.1078725,
+    -0.0725955,
+    0.9915107,
+    0.0066764,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "mt1_chip",
+   "group": "bone",
+   "label": "1st metatarsal - small chip",
+   "desc": "Small loose chip.",
+   "postop_only": false,
+   "preop_matrix": [
+    0.7946941,
+    -0.5908444,
+    0.1391552,
+    0.0003055,
+    0.5694918,
+    0.8050655,
+    0.1659777,
+    -0.0071581,
+    -0.2100961,
+    -0.0526538,
+    0.9762619,
+    0.002062,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "mt2_shaft",
+   "group": "bone",
+   "label": "2nd metatarsal - shaft",
+   "desc": "Shaft of the 2nd metatarsal. A K-wire runs down its canal.",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "mt2_head",
+   "group": "bone",
+   "label": "2nd metatarsal - head fragment",
+   "desc": "Broken at the neck, just behind the joint of the 2nd toe. Before surgery the head had slipped about 4 mm inward and 3 mm toward the sole and was tilted; the K-wire holds it on the shaft.",
+   "postop_only": false,
+   "preop_matrix": [
+    0.9984125,
+    -0.0531197,
+    -0.0187302,
+    0.0006619,
+    0.042388,
+    0.9275881,
+    -0.3711922,
+    0.0615858,
+    0.0370915,
+    0.3698089,
+    0.9283672,
+    -0.000518,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "metatarsal_3",
+   "group": "bone",
+   "label": "3rd metatarsal (hairline fracture)",
+   "desc": "Hairline crack at the neck. Not displaced, so it needed no metal: it heals on its own while protected.",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "tibia",
+   "group": "bone",
+   "label": "Tibia (shin bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "fibula",
+   "group": "bone",
+   "label": "Fibula",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "talus",
+   "group": "bone",
+   "label": "Talus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "calcaneus",
+   "group": "bone",
+   "label": "Calcaneus (heel bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "navicular",
+   "group": "bone",
+   "label": "Navicular",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "medial_cuneiform",
+   "group": "bone",
+   "label": "Medial cuneiform",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "intermediate_cuneiform",
+   "group": "bone",
+   "label": "Intermediate cuneiform",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "lateral_cuneiform",
+   "group": "bone",
+   "label": "Lateral cuneiform",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "cuboid",
+   "group": "bone",
+   "label": "Cuboid",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "metatarsal_4",
+   "group": "bone",
+   "label": "4th metatarsal",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "metatarsal_5",
+   "group": "bone",
+   "label": "5th metatarsal",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "proximal_phalanx_1",
+   "group": "bone",
+   "label": "1st proximal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "proximal_phalanx_2",
+   "group": "bone",
+   "label": "2nd proximal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "proximal_phalanx_3",
+   "group": "bone",
+   "label": "3rd proximal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "proximal_phalanx_4",
+   "group": "bone",
+   "label": "4th proximal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "proximal_phalanx_5",
+   "group": "bone",
+   "label": "5th proximal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "middle_phalanx_2",
+   "group": "bone",
+   "label": "2nd middle phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "middle_phalanx_3",
+   "group": "bone",
+   "label": "3rd middle phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "middle_phalanx_4",
+   "group": "bone",
+   "label": "4th middle phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "middle_phalanx_5",
+   "group": "bone",
+   "label": "5th middle phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "distal_phalanx_1",
+   "group": "bone",
+   "label": "1st distal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "distal_phalanx_2",
+   "group": "bone",
+   "label": "2nd distal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "distal_phalanx_3",
+   "group": "bone",
+   "label": "3rd distal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "distal_phalanx_4",
+   "group": "bone",
+   "label": "4th distal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "distal_phalanx_5",
+   "group": "bone",
+   "label": "5th distal phalanx (toe bone)",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "sesamoids",
+   "group": "bone",
+   "label": "Sesamoid bones",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "plate",
+   "group": "hardware",
+   "label": "Bridge plate (10-hole, titanium)",
+   "desc": "Locking plate along the inner side of the 1st ray, from the medial cuneiform to the far shaft of the 1st metatarsal. It bridges the shattered zone: screws at both ends, the four middle holes left empty.",
+   "postop_only": true,
+   "preop_matrix": null
+  },
+  {
+   "node": "screws",
+   "group": "hardware",
+   "label": "Plate screws (6)",
+   "desc": "Six bicortical locking screws: three near the joint end (one angled across the break) and three in the far shaft. Lengths here: 20 mm, 22 mm, 24 mm, 20 mm, 20 mm, 24 mm (illustrative).",
+   "postop_only": true,
+   "preop_matrix": null
+  },
+  {
+   "node": "k_wire",
+   "group": "hardware",
+   "label": "K-wire (1.6 mm, 2nd metatarsal)",
+   "desc": "Smooth stainless-steel pin running down the canal of the 2nd metatarsal into its head, like a skewer, to hold the neck fracture. Its bent end is left outside the skin on top of the midfoot so it can be pulled out in clinic once the bone has knit (typically at 4-6 weeks).",
+   "postop_only": true,
+   "preop_matrix": null
+  },
+  {
+   "node": "sutures",
+   "group": "suture",
+   "label": "Skin stitches (black nylon)",
+   "desc": "About 14 interrupted stitches closing the 10 cm incision over the 1st ray, two on the short incision over the 2nd metatarsal neck and one at the pin site. Usually removed around two weeks.",
+   "postop_only": true,
+   "preop_matrix": null
+  },
+  {
+   "node": "incisions",
+   "group": "suture",
+   "label": "Surgical incisions",
+   "desc": "Long dorsomedial incision used to reach the 1st metatarsal and seat the plate, plus a short one over the 2nd metatarsal neck.",
+   "postop_only": true,
+   "preop_matrix": null
+  },
+  {
+   "node": "tibialis_anterior",
+   "group": "muscle",
+   "label": "Tibialis anterior",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "extensor_hallucis_longus",
+   "group": "muscle",
+   "label": "Extensor hallucis longus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "extensor_digitorum_longus",
+   "group": "muscle",
+   "label": "Extensor digitorum longus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "fibularis_tertius",
+   "group": "muscle",
+   "label": "Fibularis tertius",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "fibularis_longus",
+   "group": "muscle",
+   "label": "Fibularis longus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "fibularis_brevis",
+   "group": "muscle",
+   "label": "Fibularis brevis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "soleus",
+   "group": "muscle",
+   "label": "Soleus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "calcaneal_tendon",
+   "group": "muscle",
+   "label": "Achilles tendon",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "abductor_hallucis",
+   "group": "muscle",
+   "label": "Abductor hallucis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_digitorum_brevis",
+   "group": "muscle",
+   "label": "Flexor digitorum brevis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "abductor_digiti_minimi",
+   "group": "muscle",
+   "label": "Abductor digiti minimi",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_accessorius",
+   "group": "muscle",
+   "label": "Flexor accessorius",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_digiti_minimi_brevis",
+   "group": "muscle",
+   "label": "Flexor digiti minimi brevis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "lumbrical_4",
+   "group": "muscle",
+   "label": "Lumbrical 4",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "lumbrical_3",
+   "group": "muscle",
+   "label": "Lumbrical 3",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "lumbrical_1",
+   "group": "muscle",
+   "label": "Lumbrical 1",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "lumbrical_2",
+   "group": "muscle",
+   "label": "Lumbrical 2",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "plantar_interosseous_3",
+   "group": "muscle",
+   "label": "Plantar interosseous 3",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "plantar_interosseous_2",
+   "group": "muscle",
+   "label": "Plantar interosseous 2",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "plantar_interosseous_1",
+   "group": "muscle",
+   "label": "Plantar interosseous 1",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "long_plantar_ligament",
+   "group": "muscle",
+   "label": "Long plantar ligament",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_hallucis_brevis_medial",
+   "group": "muscle",
+   "label": "Flexor hallucis brevis medial",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_hallucis_brevis_lateral",
+   "group": "muscle",
+   "label": "Flexor hallucis brevis lateral",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "adductor_hallucis_oblique",
+   "group": "muscle",
+   "label": "Adductor hallucis oblique",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "adductor_hallucis_transverse",
+   "group": "muscle",
+   "label": "Adductor hallucis transverse",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "extensor_digitorum_brevis",
+   "group": "muscle",
+   "label": "Extensor digitorum brevis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "extensor_hallucis_brevis",
+   "group": "muscle",
+   "label": "Extensor hallucis brevis",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_hallucis_longus",
+   "group": "muscle",
+   "label": "Flexor hallucis longus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "flexor_digitorum_longus",
+   "group": "muscle",
+   "label": "Flexor digitorum longus",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "tibialis_posterior",
+   "group": "muscle",
+   "label": "Tibialis posterior",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "dorsal_interossei",
+   "group": "muscle",
+   "label": "Dorsal interossei",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "opponens_digiti_minimi",
+   "group": "muscle",
+   "label": "Opponens digiti minimi",
+   "desc": "",
+   "postop_only": false,
+   "preop_matrix": null
+  },
+  {
+   "node": "skin",
+   "group": "skin",
+   "label": "Skin",
+   "desc": "Skin surface. Use the layer sliders to look through it.",
+   "postop_only": false,
+   "preop_matrix": null
+  }
+ ],
+ "annotations": [
+  {
+   "id": "mt1",
+   "title": "1st metatarsal fracture",
+   "state": "both",
+   "at": [
+    -0.03046,
+    0.04243,
+    0.13488
+   ],
+   "text": "Long slanting break through the base and near shaft, in several pieces (comminuted). The main fragment had shifted toward the inside of the foot. Fixed with the plate and six screws."
+  },
+  {
+   "id": "mt2",
+   "title": "2nd metatarsal neck fracture",
+   "state": "both",
+   "at": [
+    -0.01223,
+    0.03182,
+    0.16718
+   ],
+   "text": "Break just behind the knuckle of the 2nd toe; the head had slipped and tilted. Held with a K-wire."
+  },
+  {
+   "id": "mt3",
+   "title": "3rd metatarsal hairline",
+   "state": "both",
+   "at": [
+    0.00109,
+    0.03159,
+    0.16566
+   ],
+   "text": "Fine crack at the neck with no shift. Left to heal without metal."
+  },
+  {
+   "id": "plate",
+   "title": "Plate and screws",
+   "state": "post",
+   "at": [
+    -0.03832,
+    0.0496,
+    0.13229
+   ],
+   "text": "10-hole bridge plate on the inner side of the 1st ray. Screws at both ends; middle holes empty."
+  },
+  {
+   "id": "kwire",
+   "title": "K-wire end",
+   "state": "post",
+   "at": [
+    -0.00137,
+    0.07904,
+    0.1105
+   ],
+   "text": "Bent end of the pin, left outside the skin for removal later."
+  },
+  {
+   "id": "incision",
+   "title": "Incision and stitches",
+   "state": "post",
+   "at": [
+    -0.03404,
+    0.05654,
+    0.13162
+   ],
+   "text": "Dorsomedial incision closed with interrupted black nylon stitches; yellow-brown tint is iodine prep."
+  }
+ ]
+}
