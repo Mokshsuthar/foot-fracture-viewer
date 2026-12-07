@@ -17,6 +17,41 @@ Runs in the browser with [three.js](https://threejs.org/), with no build step.
 - Medical-workstation style interface: orientation letters, live viewport readouts, scale bar,
   light and dark themes, collapsible panels, works on phones
 
+## Built with
+
+### 3D model (offline build)
+
+| Technology | Used for |
+| --- | --- |
+| [Blender](https://www.blender.org/) 5.3 | Builds the whole model headless from Python scripts; EEVEE for check renders |
+| Blender Python API (`bpy`, `bmesh`, `mathutils` BVH trees) | Mesh editing: cutting fracture fragments, plate, screws, K-wire, sutures, incisions, inside/outside tests |
+| [NumPy](https://numpy.org/) | Skin-to-skeleton fit, warping, push-out field, vertex colour painting (bruising, swelling) |
+| [BodyParts3D](https://lifesciencedb.jp/bp3d/) | Anatomical bone, muscle and tendon meshes (STL) |
+| [glTF 2.0](https://www.khronos.org/gltf/) / GLB | Model format, exported with the Khronos glTF Blender I/O add-on (custom per-vertex attributes for the before-surgery look) |
+| [Draco](https://google.github.io/draco/) (`KHR_draco_mesh_compression`) | Geometry compression for the web (16.7 MB down to 2.4 MB) |
+| JSON | Layers, labels, part descriptions, before-surgery transforms and findings |
+
+### Viewer (browser)
+
+| Technology | Used for |
+| --- | --- |
+| [three.js](https://threejs.org/) r170 | WebGL rendering: `WebGLRenderer`, physical materials, `PMREMGenerator` + `RoomEnvironment` lighting, `Raycaster` picking, clipping planes |
+| three.js add-ons | `OrbitControls` (rotate / zoom / pan), `GLTFLoader` + `DRACOLoader` (model loading and decoding) |
+| GLSL shaders | Custom `ShaderMaterial`s for the X-ray look and the 3D dot globe; `onBeforeCompile` patches for skin swelling, bruising and see-through rim |
+| HTML, CSS, JavaScript (ES modules) | No framework and no build step; import maps for three.js |
+| CSS | Custom properties for light and dark themes, `:has()` tool tiles, media queries for phones, CSS animations |
+| Web APIs | `localStorage` (theme, dot background, panel state), `matchMedia`, `requestAnimationFrame`, canvas capture to PNG |
+| [jsDelivr](https://www.jsdelivr.com/) CDN | Serves three.js and the Draco decoder |
+
+### Tools and hosting
+
+| Technology | Used for |
+| --- | --- |
+| Python 3 (`http.server`) | Local preview server |
+| Git, [GitHub](https://github.com/) and [GitHub CLI](https://cli.github.com/) | Version control and publishing |
+| [GitHub Pages](https://pages.github.com/) | Hosting the live demo |
+| [Claude Code](https://www.anthropic.com/claude-code) (Anthropic) | AI coding assistant used to write the build scripts and the viewer |
+
 ## Run it locally
 
 ```bash
