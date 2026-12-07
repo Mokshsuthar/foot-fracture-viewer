@@ -230,16 +230,24 @@ body.xray .ro, body.xray #hint { text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 
 .pin:hover, .pin.on { transform: translate(-50%, -50%) scale(1.18); background: var(--text); color: var(--bg0); border-color: var(--bg0); }
 .pin[hidden] { display: none; }
 
-/* ------------------------------------------------------------------ loader */
-#loader { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg0); z-index: 20; transition: opacity .5s;
-  font-family: var(--mono); }
-#loader .box { width: 280px; color: var(--dim); font-size: 11px; letter-spacing: .1em; }
-#loader .boot { color: var(--accent); font-weight: 700; letter-spacing: .2em; margin-bottom: 6px; }
+/* ------------------------------------------------------------------ model loading (page is usable meanwhile) */
+#model-status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: 260px;
+  padding: 12px 14px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--panel);
+  box-shadow: 0 6px 24px var(--shadow); font: 500 10.5px/1.5 var(--mono); letter-spacing: .1em; color: var(--dim);
+  transition: opacity .6s; pointer-events: none; }
+#model-status p { margin: 0; }
+#model-status .ms-title { color: var(--accent); font-weight: 700; letter-spacing: .18em; margin-bottom: 8px; }
+#model-status #ms-text { margin-top: 7px; font-variant-numeric: tabular-nums; }
+#model-status.done { opacity: 0; }
+#model-status.error .ms-title, #model-status.error #ms-text { color: var(--warn); }
+#model-status.error .bar { display: none; }
 .bar { height: 6px; border: 1px solid var(--line2); padding: 1px; }
 .bar i { display: block; height: 100%; width: 0; transition: width .2s;
   background: repeating-linear-gradient(to right, var(--accent) 0 6px, transparent 6px 8px); }
-#loader.error .bar { display: none; }
-#loader.error p { color: var(--warn); }
+.bar i.busy { animation: ms-busy 1s linear infinite; background-size: 16px 100%; }
+@keyframes ms-busy { to { background-position: 16px 0; } }
+body.loading .panel-body, body.loading #stagebar > * { opacity: .45; pointer-events: none; }
+body.loading #hint { opacity: 0; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 3px; }

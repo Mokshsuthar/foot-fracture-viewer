@@ -156,11 +156,11 @@
   <span class="stage-val" id="stage-val">T 100%</span>
 </footer>
 
-<div id="loader"><div class="box">
-  <p class="boot">FOOT 3D VIEWER</p>
-  <p id="load-text">INITIALISING 3D RECONSTRUCTION&hellip;</p>
-  <div class="bar"><i id="load-bar"></i></div>
-</div></div>
+<div id="model-status" role="status" aria-live="polite">
+  <p class="ms-title" id="ms-title">LOADING 3D MODEL</p>
+  <div class="bar"><i id="ms-bar"></i></div>
+  <p id="ms-text">CONNECTING&hellip;</p>
+</div>
 
 <script type="module" src="app.js"></script>
 </body>

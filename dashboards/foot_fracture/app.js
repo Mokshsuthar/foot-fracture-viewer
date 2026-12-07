@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MODEL = '../../exports/foot_fracture/foot_fracture.glb';
@@ -297,13 +298,12 @@ const highlight = new THREE.MeshBasicMaterial({ color: 0x4fc3d9, transparent: tr
 
 async function load() {
   const metaP = fetch(META).then((r) => { if (!r.ok) throw new Error('model description missing'); return r.json(); });
-  const gltfP = new Promise((res, rej) => new GLTFLoader().load(MODEL, res, (e) => {
-    $('load-bar').style.width = `${Math.round(100 * clamp01(e.loaded / (e.total || 16e6)))}%`;
-  }, rej));
+  // the model is Draco-compressed; the decoder comes from the same three.js release on the CDN
+  const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+  const gltfP = new Promise((res, rej) => new GLTFLoader().setDRACOLoader(draco).load(MODEL, res, showProgress, rej));
   const [meta, gltf] = await Promise.all([metaP, gltfP]);
 
   for (const p of meta.parts) parts.set(p.node, { ...p, object: null, meshes: [] });
-  for (const l of LAYERS) Object.assign(l, { on: true, opacity: 1, effective: 1, materials: [], xray: XRAY[l.id] ? xrayMaterial(XRAY[l.id]) : null });
   const cache = new Map();
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
@@ -342,14 +342,21 @@ async function load() {
   notes = meta.annotations.map((a, i) => ({ ...a, index: i, at: new THREE.Vector3(...a.at), fracture: a.id.startsWith('mt') }));
   buildUI();
   applyPreset('ghost');
-  setView('hero', 0);
-  camera.position.copy(center).addScaledVector(new THREE.Vector3(...VIEWS.hero).normalize(), viewDistance() * 1.5);
-  controls.target.copy(center);
-  setView('hero', 1400);
+  setView('hero', 1200);
   showSummary();
   refresh();
-  $('loader').style.opacity = 0;
-  setTimeout(() => $('loader').remove(), 600);
+  document.body.classList.remove('loading');
+  $('model-status').classList.add('done');
+  setTimeout(() => $('model-status').remove(), 700);
+}
+
+// download progress for the model, shown in the viewport while the rest of the page is already usable
+function showProgress(e) {
+  const mb = (x) => (x / 1e6).toFixed(1);
+  const known = e.lengthComputable && e.total > 0 && e.loaded <= e.total;
+  $('ms-bar').style.width = known ? `${Math.round(100 * e.loaded / e.total)}%` : '100%';
+  $('ms-bar').classList.toggle('busy', !known);
+  $('ms-text').textContent = known ? `${mb(e.loaded)} / ${mb(e.total)} MB \u00b7 ${Math.round(100 * e.loaded / e.total)}%` : `${mb(e.loaded)} MB`;
 }
 
 // ------------------------------------------------------------------ state -> scene
@@ -543,13 +550,6 @@ function buildUI() {
     refresh();
   });
   $('labels').addEventListener('change', (e) => { state.labels = e.target.checked; });
-  const setDots = (on, save = true) => {
-    $('dots-on').checked = on;
-    document.body.classList.toggle('no-dots', !on);
-    if (save) localStorage.setItem('foot-viewer-dots', on ? 'on' : 'off');
-  };
-  $('dots-on').addEventListener('change', (e) => setDots(e.target.checked));
-  setDots(localStorage.getItem('foot-viewer-dots') !== 'off', false);
   $('slice-on').addEventListener('change', (e) => { state.slice.on = e.target.checked; $('slice-box').hidden = !state.slice.on; refresh(); });
   for (const b of document.querySelectorAll('#slice-axis button')) {
     b.addEventListener('click', () => {
@@ -609,6 +609,16 @@ function buildUI() {
     $('pins').append(pin);
     n.pin = pin;
   }
+}
+
+function buildShell() {
+  const setDots = (on, save = true) => {
+    $('dots-on').checked = on;
+    document.body.classList.toggle('no-dots', !on);
+    if (save) localStorage.setItem('foot-viewer-dots', on ? 'on' : 'off');
+  };
+  $('dots-on').addEventListener('change', (e) => setDots(e.target.checked));
+  setDots(localStorage.getItem('foot-viewer-dots') !== 'off', false);
   const setTheme = (t, save = true) => {
     document.documentElement.dataset.theme = t;
     setDotTheme(t);
@@ -775,8 +785,17 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 1000);
 
-load().then(() => requestAnimationFrame(frame)).catch((err) => {
+// page first: the interface, dot globe and readouts run right away; the model streams in behind them
+for (const l of LAYERS) Object.assign(l, { on: true, opacity: 1, effective: 1, materials: [], xray: XRAY[l.id] ? xrayMaterial(XRAY[l.id]) : null });
+buildShell();
+showSummary();
+camera.position.copy(center).addScaledVector(new THREE.Vector3(...VIEWS.hero).normalize(), viewDistance());
+controls.target.copy(center);
+document.body.classList.add('loading');
+requestAnimationFrame(frame);
+load().catch((err) => {
   console.error(err);
-  $('loader').classList.add('error');
-  $('load-text').textContent = `Could not load the model (${err.message || err}). Reload the page to try again.`;
+  $('model-status').classList.add('error');
+  $('ms-title').textContent = 'MODEL NOT LOADED';
+  $('ms-text').textContent = `${err.message || err}. Reload the page to try again.`;
 });
