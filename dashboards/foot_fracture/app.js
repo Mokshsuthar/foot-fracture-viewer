@@ -30,13 +30,13 @@ const NOTE_VIEW = {            // camera direction (from the marker) for each fi
 };
 const SUMMARY = {
   kicker: 'Summary', title: 'Three metatarsal fractures',
-  html: 'In this example, three of the long bones behind the toes of a left foot are broken:'
+  html: 'Three of the long bones behind the toes of my left foot were broken in an accident:'
     + '<br><br><b>1st metatarsal</b> &mdash; a slanting, multi-piece break near its base that had shifted out of line. '
     + 'Fixed with a plate and six screws.'
     + '<br><b>2nd metatarsal</b> &mdash; broken at the neck, just behind the toe joint. Held with one K-wire.'
     + '<br><b>3rd metatarsal</b> &mdash; a hairline crack that had not moved. No metal needed.'
     + '<br><br>Use the bar at the bottom to compare before and after surgery, or click any part to name it.'
-    + '<br><br><span style="opacity:.7">Illustrative teaching model of a typical case. Not a real patient and not for diagnosis.</span>',
+    + '<br><br><span style="opacity:.7">Built from my own X-rays and CT on a standard anatomy model. An illustration, not for diagnosis.</span>',
 };
 
 const $ = (id) => document.getElementById(id);

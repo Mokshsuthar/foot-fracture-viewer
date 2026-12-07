@@ -1,12 +1,56 @@
 # Foot 3D Viewer
 
-An interactive 3D viewer of a left foot with three metatarsal fractures, before and after surgical
-fixation (plate and screws on the 1st metatarsal, a K-wire in the 2nd, a hairline crack in the 3rd).
+![The 3D viewer showing the left foot after surgery, with see-through skin, the plate and screws, the K-wire and numbered findings](docs/images/hero.jpg)
+
+An interactive 3D viewer of my own left foot: three broken metatarsals, before and after surgery
+(plate and screws on the 1st metatarsal, a K-wire in the 2nd, a hairline crack in the 3rd).
 Runs in the browser with [three.js](https://threejs.org/), with no build step.
 
-> **Illustrative teaching model of a typical case. Not a real patient and not for diagnosis.**
-
 **Live demo:** <https://mokshsuthar.github.io/foot-fracture-viewer/>
+
+## The story
+
+I recently had an accident and broke bones in my left foot. The doctor ordered three months of bed rest,
+and I was bored within six days.
+
+I wanted to know how badly I was hurt and what the surgery had actually fixed inside. X-rays are
+hard to read and don't tell you much, so I gave my before-surgery and after-surgery X-rays and CT
+scan to [Claude](https://www.anthropic.com/claude-code) and asked it to build a creative dashboard
+where I could explore it all in 3D. This repo is the result.
+
+### My scans (personal details blurred)
+
+<table>
+  <tr>
+    <td width="36%"><img src="docs/images/xray-before-surgery.jpg" alt="X-ray film of the left foot before surgery, two views; the 1st metatarsal is broken and shifted. Name, ID, date and hospital are blurred."></td>
+    <td width="36%"><img src="docs/images/ct-before-surgery.jpg" alt="Printed sheet of 3D CT renderings of the foot bones before surgery, nine angles. Name, ID, birth date and hospital are blurred."></td>
+    <td width="28%"><img src="docs/images/xray-during-surgery.jpg" alt="X-ray on a monitor during surgery showing a long plate with screws along the 1st metatarsal and a straight K-wire in the 2nd."></td>
+  </tr>
+  <tr>
+    <td align="center">X-ray, before surgery</td>
+    <td align="center">CT 3D, before surgery</td>
+    <td align="center">X-ray during surgery</td>
+  </tr>
+</table>
+
+### What the 3D model shows
+
+![Before surgery: the real X-ray next to the 3D model, with the broken 1st and 2nd metatarsals shifted out of line](docs/images/before-xray-vs-3d.jpg)
+
+![After surgery: the X-ray from theatre next to the 3D model, with the plate, screws and K-wire holding the bones in line](docs/images/after-xray-vs-3d.jpg)
+
+- **1st metatarsal:** a slanting, multi-piece break near its base that had shifted out of line. Fixed with a plate and six screws.
+- **2nd metatarsal:** broken at the neck, just behind the toe joint. Held with one K-wire.
+- **3rd metatarsal:** a hairline crack that had not moved. No metal needed.
+
+> The 3D model is not a scan of my exact bones. It is a standard anatomy library (BodyParts3D)
+> shaped and posed to match what my X-rays and CT show. **An illustration, not for diagnosis.**
+
+### More views
+
+| X-ray look | Muscles and tendons | Before surgery: swelling and bruising |
+| --- | --- | --- |
+| ![X-ray mode: bones and metal glowing through a faint skin outline](docs/images/xray-mode.jpg) | ![Inner side view with muscles and tendons over the bones and the plate](docs/images/muscles.jpg) | ![Light theme: the foot before surgery, swollen and bruised over the broken bones, with numbered markers](docs/images/swelling-light.jpg) |
 
 ## Features
 
@@ -67,6 +111,7 @@ three.js is loaded from the jsDelivr CDN, so the first load needs an internet co
 | --- | --- |
 | `dashboards/foot_fracture/` | The viewer (HTML, CSS, JS) |
 | `exports/foot_fracture/` | The model (`.glb`) and its layers, labels and findings (`.json`) |
+| `docs/images/` | README screenshots and my scans (personal details blurred) |
 | `scripts/assets/foot_fracture.py` | Blender build script for the whole model |
 | `scripts/foot_fracture/` | Skin-to-skeleton fit (`fit.py`, `anatomy.py`, `solve_fit.py`, `fit_params.json`) |
 | `references/bodyparts3d_left_foot/` | BodyParts3D bone / muscle / tendon meshes used by the build |

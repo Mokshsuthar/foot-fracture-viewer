@@ -1,7 +1,7 @@
 {
  "name": "foot_fracture",
  "units": "metres, glTF axes (+Y up, toes toward +Z, +X = outer side of the left foot)",
- "disclaimer": "Illustrative teaching model of a typical case. Not a real patient and not for diagnosis.",
+ "disclaimer": "Built from the author's own X-rays and CT on a standard anatomy model. An illustration, not for diagnosis.",
  "attribution": "Bones, muscles and tendons: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Skin: a foot sculpt, mirrored and refitted.",
  "parts": [
   {
